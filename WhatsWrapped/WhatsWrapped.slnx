@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WhatsWrapped.Core/WhatsWrapped.Core.csproj" />
+    <Project Path="src/WhatsWrapped.Parsing/WhatsWrapped.Parsing.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WhatsWrapped.Tests/WhatsWrapped.Tests.csproj" />
+  </Folder>
+</Solution>
