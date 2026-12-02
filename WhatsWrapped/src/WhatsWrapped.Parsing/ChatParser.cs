@@ -36,6 +36,11 @@ public class ChatParser : IChatParser
                 currentText.Append(match.Groups["text"].Value);
                 hasCurrent = true;
             }
+            else if (_format.TimestampPrefix.IsMatch(line)) // chacks for a regex match on a system message
+            {
+                if (hasCurrent) yield return new Message(currentTime, currentSender, currentText.ToString());
+                hasCurrent = false;
+            }
             else if (hasCurrent)
             {
                 currentText.Append('\n');
