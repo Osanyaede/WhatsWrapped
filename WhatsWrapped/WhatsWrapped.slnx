@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/WhatsWrapped.Analytics/WhatsWrapped.Analytics.csproj" />
     <Project Path="src/WhatsWrapped.Core/WhatsWrapped.Core.csproj" />
     <Project Path="src/WhatsWrapped.Parsing/WhatsWrapped.Parsing.csproj" />
   </Folder>

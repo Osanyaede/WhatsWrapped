@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\WhatsWrapped.Core\WhatsWrapped.Core.csproj" />
     <ProjectReference Include="..\..\src\WhatsWrapped.Parsing\WhatsWrapped.Parsing.csproj" />
+    <ProjectReference Include="..\..\src\WhatsWrapped.Analytics\WhatsWrapped.Analytics.csproj" />
   </ItemGroup>
 
 </Project>
