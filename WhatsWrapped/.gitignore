@@ -1,0 +1,4 @@
+# real chat exports must never be committed
+/exports/
+*WhatsApp Chat*.txt
+*WhatsApp Chat*.zip
