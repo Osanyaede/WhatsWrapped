@@ -38,4 +38,41 @@ public class MessageCountGeneratorTest
         
         Assert.Empty(counts);
     }
+
+    [Fact]
+    public void TopN_returns_highest_scores_first()
+    {
+        var counts = new Dictionary<string, int>{
+            ["April"] = 3, ["Elijah"] = 2, ["Ada"] = 9, ["Tunde"] = 1};
+        var top = counts.TopN(2, pair => pair.Value);
+        
+        Assert.Equal(new[] {"Ada", "April"}, top.Select(pair => pair.Key));
+    }
+
+    [Fact]
+    public void Returns_everything_best_first_when_n_exceeds_the_count()
+    {
+        var counts = new Dictionary<string, int>
+        {
+            ["April"] = 3, ["Elijah"] = 2, ["Ada"] = 9, ["Tunde"] = 1
+        };
+
+        var top = counts.TopN(10, pair => pair.Value);
+
+        Assert.Equal(new[] { "Ada", "April", "Elijah", "Tunde" }, top.Select(pair => pair.Key));
+
+    }
+    
+    [Fact]
+    public void Returns_empty_list_when_n_is_zero()
+    {
+        var counts = new Dictionary<string, int>
+        {
+            ["April"] = 3, ["Elijah"] = 2, ["Ada"] = 9, ["Tunde"] = 1
+        }; 
+        
+        var top = counts.TopN(0, pair => pair.Value);
+        
+        Assert.Empty(top.Select(pair => pair.Key));
+    }
 }
