@@ -8,13 +8,13 @@ public static class TopNExtensions
 
         foreach (var item in source)
         {
-            heap.Enqueue(item, score(item));
-            if (heap.Count > n) heap.Dequeue();
+            heap.Enqueue(item, score(item)); // each item is enqueued in priority order of score(item) usually in descending order or best first
+            if (heap.Count > n) heap.Dequeue(); // it stops and dequeues the last item if the heap size is now greater than the requested n
         }
 
-        var result = new List<T>();
-        while (heap.Count > 0) result.Add(heap.Dequeue());
-        result.Reverse();
+        var result = new List<T>(); // a storage pocket
+        while (heap.Count > 0) result.Add(heap.Dequeue()); //dequeue each item and add it to list, this now reverses the order
+        result.Reverse(); // the order is now restored using .Reverse()
         return result;
     }
 }

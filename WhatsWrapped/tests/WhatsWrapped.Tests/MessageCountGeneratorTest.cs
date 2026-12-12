@@ -1,18 +1,11 @@
 using WhatsWrapped.Analytics;
 using WhatsWrapped.Core.Models;
+using static WhatsWrapped.Tests.TestConversations;
 
 namespace WhatsWrapped.Tests;
 
 public class MessageCountGeneratorTest
 {
-    private static Conversation ConversationWith(params string[] senders)
-    {
-        var messages = senders
-            .Select(s => new Message(new DateTime(2026, 11, 24), s, "hi"))
-            .ToList();
-        return new Conversation(messages);
-    }
-
     [Fact]
     public void Counts_messages_per_sender()
     {
